@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { useLang } from "@/lib/LanguageContext";
 import { t } from "@/lib/i18n";
@@ -25,12 +26,14 @@ export default function DonateFloatButton() {
             position: "absolute", bottom: "calc(100% + 8px)", left: 0,
             background: "#0d1a0d", border: "1px solid #22c55e44",
             borderRadius: 18, padding: "14px 14px 10px",
-            boxShadow: "0 8px 32px #00000040", minWidth: 200,
+            boxShadow: "0 8px 32px #00000040", width: "min(270px, calc(100vw - 48px))", maxHeight: "calc(100dvh - 205px)", overflowY: "auto",
           }}>
             <p style={{ color: "#4ade80", fontSize: 12, fontWeight: 900, marginBottom: 4 }}>{t("donate_title", lang)}</p>
             <p style={{ color: "#6b7280", fontSize: 10, lineHeight: 1.6, marginBottom: 10 }}>
               {t("donate_desc1", lang)}<br />{t("donate_desc2", lang)}
             </p>
+            <Image src="/tagon-kakaopay.png" alt="KakaoPay QR" width={750} height={925} unoptimized
+              style={{ display: "block", width: "100%", height: "auto", marginBottom: 10 }} />
             <a href={KAKAOPAY_URL} target="_blank" rel="noopener noreferrer"
               onClick={() => {
                 try { localStorage.setItem("hof_donated", "1"); } catch {}
@@ -61,7 +64,7 @@ export default function DonateFloatButton() {
           {t("donate_tooltip", lang)}
         </div>
       )}
-      <button onClick={() => setOpen(o => !o)} title={t("donate_title", lang)}
+      <button aria-expanded={open} onClick={() => setOpen(o => !o)} title={t("donate_title", lang)}
         style={{
           width: 44, height: 44, borderRadius: "50%",
           background: "rgba(20,83,45,0.95)",
